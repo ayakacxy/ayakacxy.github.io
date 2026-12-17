@@ -1,83 +1,205 @@
 // aHR0cHM6Ly9naXRodWIuY29tL2x1b3N0MjYvYWNhZGVtaWMtaG9tZXBhZ2U=
-$(function () {
-    lazyLoadOptions = {
-        scrollDirection: 'vertical',
-        effect: 'fadeIn',
-        effectTime: 300,
-        placeholder: "",
-        onError: function(element) {
-            console.log('[lazyload] Error loading ' + element.data('src'));
-        },
-        afterLoad: function(element) {
-            if (element.is('img')) {
-                // remove background-image style
-                element.css('background-image', 'none');
-                element.css('min-height', '0');
-            } else if (element.is('div')) {
-                // set the style to background-size: cover; 
-                element.css('background-size', 'cover');
-                element.css('background-position', 'center');
+(function () {
+    function initJqueryPlugins() {
+        if (!window.jQuery) return;
+        var $ = window.jQuery;
+
+        try {
+            if ($.fn && typeof $.fn.Lazy === 'function') {
+                var lazyLoadOptions = {
+                    scrollDirection: 'vertical',
+                    effect: 'fadeIn',
+                    effectTime: 300,
+                    placeholder: '',
+                    onError: function (element) {
+                        console.log('[lazyload] Error loading ' + element.data('src'));
+                    },
+                    afterLoad: function (element) {
+                        if (element.is('img')) {
+                            element.css('background-image', 'none');
+                            element.css('min-height', '0');
+                        } else if (element.is('div')) {
+                            element.css('background-size', 'cover');
+                            element.css('background-position', 'center');
+                        }
+                    }
+                };
+                $('img.lazy, div.lazy:not(.always-load)').Lazy({ visibleOnly: true, ...lazyLoadOptions });
+                $('div.lazy.always-load').Lazy({ visibleOnly: false, ...lazyLoadOptions });
+            }
+        } catch (e) {}
+
+        try {
+            if ($.fn && typeof $.fn.tooltip === 'function') {
+                $('[data-toggle="tooltip"]').tooltip();
+            }
+        } catch (e) {}
+
+        try {
+            if ($.fn && typeof $.fn.masonry === 'function') {
+                var $grid = $('.grid').masonry({
+                    percentPosition: true,
+                    itemSelector: '.grid-item',
+                    columnWidth: '.grid-sizer'
+                });
+                if ($grid.length && $.fn && typeof $.fn.imagesLoaded === 'function') {
+                    $grid.imagesLoaded().progress(function () {
+                        $grid.masonry('layout');
+                    });
+                }
+                $('.lazy').on('load', function () {
+                    $grid.masonry('layout');
+                });
+            }
+        } catch (e) {}
+    }
+
+    function initBibCopy() {
+        document.addEventListener('click', function (e) {
+            var btn = e.target.closest ? e.target.closest('.bib-copy-btn') : null;
+            if (!btn) return;
+            var targetId = btn.getAttribute('data-bib-target');
+            var codeEl = targetId ? document.getElementById(targetId) : null;
+            if (!codeEl) return;
+            var text = codeEl.innerText || codeEl.textContent || '';
+
+            function fallbackCopy(val) {
+                var ta = document.createElement('textarea');
+                ta.value = val;
+                ta.style.position = 'fixed';
+                ta.style.opacity = '0';
+                document.body.appendChild(ta);
+                ta.select();
+                try { document.execCommand('copy'); } catch (err) {}
+                document.body.removeChild(ta);
+            }
+
+            function markCopied() {
+                if (!btn.dataset.origHtml) {
+                    btn.dataset.origHtml = btn.innerHTML;
+                }
+                btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                setTimeout(function () {
+                    btn.innerHTML = btn.dataset.origHtml;
+                }, 1500);
+            }
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+                    fallbackCopy(text);
+                    markCopied();
+                });
+            } else {
+                fallbackCopy(text);
+                markCopied();
+            }
+        });
+    }
+
+    function initProjectFilters() {
+        var filterLinks = Array.prototype.slice.call(
+            document.querySelectorAll('.project-category-nav [data-category-filter]')
+        );
+        if (!filterLinks.length) return;
+
+        var sections = Array.prototype.slice.call(
+            document.querySelectorAll('.project-category-section')
+        );
+
+        function applyCategoryFilter(filter, updateHash, shouldScroll) {
+            filterLinks.forEach(function (el) {
+                if (el.getAttribute('data-category-filter') === filter) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active');
+                }
+            });
+
+            sections.forEach(function (sec) {
+                if (filter === 'all' || sec.getAttribute('data-category') === filter) {
+                    sec.style.display = '';
+                } else {
+                    sec.style.display = 'none';
+                }
+            });
+
+            if (updateHash && window.history && window.history.replaceState) {
+                var nextHash = filter === 'all' ? '#all' : '#cat-' + filter;
+                window.history.replaceState(null, '', nextHash);
+            }
+            if (shouldScroll && window.scrollY > 80) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        filterLinks.forEach(function (el) {
+            el.addEventListener('click', function (e) {
+                e.preventDefault();
+                var filter = el.getAttribute('data-category-filter');
+                if (filter) {
+                    applyCategoryFilter(filter, true, true);
+                }
+            });
+        });
+
+        var initHash = window.location.hash || '';
+        if (initHash.indexOf('#cat-') === 0) {
+            var initCat = initHash.slice(5);
+            var hasTarget = filterLinks.some(function (el) {
+                return el.getAttribute('data-category-filter') === initCat;
+            });
+            if (hasTarget) {
+                applyCategoryFilter(initCat, false, false);
             }
         }
     }
 
-    $('img.lazy, div.lazy:not(.always-load)').Lazy({visibleOnly: true, ...lazyLoadOptions});
-    $('div.lazy.always-load').Lazy({visibleOnly: false, ...lazyLoadOptions});
+    function initGithubStars() {
+        var btns = Array.prototype.slice.call(
+            document.querySelectorAll('.project-star-btn[data-github-repo]')
+        );
+        btns.forEach(function (btn) {
+            var repo = btn.getAttribute('data-github-repo');
+            var countEl = btn.querySelector('.project-star-count');
+            if (!repo || !countEl) return;
 
-    $('[data-toggle="tooltip"]').tooltip()
-
-    var $grid = $('.grid').masonry({
-        "percentPosition": true,
-        "itemSelector": ".grid-item",
-        "columnWidth": ".grid-sizer"
-    });
-    // layout Masonry after each image loads
-    $grid.imagesLoaded().progress(function () {
-        $grid.masonry('layout');
-    });
-
-    $(".lazy").on("load", function () {
-        $grid.masonry('layout');
-    });
-
-    $(document).on('click', '.bib-copy-btn', function () {
-        var $btn = $(this);
-        var targetId = $btn.data('bib-target');
-        var codeEl = document.getElementById(targetId);
-        if (!codeEl) return;
-        var text = codeEl.innerText || codeEl.textContent;
-
-        function markCopied() {
-            var origHtml = $btn.data('orig-html');
-            if (!origHtml) {
-                origHtml = $btn.html();
-                $btn.data('orig-html', origHtml);
+            var cacheKey = 'gh_stars_' + repo;
+            function renderCount(n) {
+                if (typeof n !== 'number' || isNaN(n)) return;
+                countEl.textContent = String(n);
+                countEl.classList.remove('d-none');
             }
-            $btn.html('<i class="fas fa-check"></i> Copied!');
-            setTimeout(function () {
-                $btn.html(origHtml);
-            }, 1500);
-        }
 
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(markCopied).catch(function () {
-                fallbackCopy(text);
-                markCopied();
-            });
-        } else {
-            fallbackCopy(text);
-            markCopied();
-        }
+            try {
+                var cached = window.sessionStorage && window.sessionStorage.getItem(cacheKey);
+                if (cached !== null) {
+                    renderCount(parseInt(cached, 10));
+                    return;
+                }
+            } catch (e) {}
 
-        function fallbackCopy(val) {
-            var ta = document.createElement('textarea');
-            ta.value = val;
-            ta.style.position = 'fixed';
-            ta.style.opacity = '0';
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand('copy'); } catch (e) {}
-            document.body.removeChild(ta);
-        }
+            if (window.fetch) {
+                window.fetch('https://api.github.com/repos/' + repo)
+                    .then(function (resp) { return resp.ok ? resp.json() : null; })
+                    .then(function (data) {
+                        if (data && typeof data.stargazers_count === 'number') {
+                            renderCount(data.stargazers_count);
+                            try {
+                                if (window.sessionStorage) {
+                                    window.sessionStorage.setItem(cacheKey, String(data.stargazers_count));
+                                }
+                            } catch (e) {}
+                        }
+                    })
+                    .catch(function () {});
+            }
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+        initBibCopy();
+        initProjectFilters();
+        initGithubStars();
+        initJqueryPlugins();
     });
-})
+})();

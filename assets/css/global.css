@@ -144,3 +144,39 @@ div.lazy {
     color: #ffffff !important;
 }
 
+.project-star-btn {
+    font-size: 0.78rem;
+    line-height: 1.2;
+    padding: 0.25rem 0.55rem;
+    border-radius: 0.35rem;
+    color: #495057;
+    border-color: #dee2e6;
+    background-color: #f8f9fa;
+}
+
+.project-star-btn:hover {
+    color: #212529;
+    background-color: #e9ecef;
+    border-color: #ced4da;
+}
+
+.project-star-count {
+    font-weight: 600;
+    padding-left: 0.3rem;
+    border-left: 1px solid #dee2e6;
+}
+
+#navbar-category .nav-link,
+.project-category-nav .nav-link {
+    border-radius: 0.45rem;
+    font-size: 0.9rem;
+    padding: 0.45rem 0.7rem;
+    margin-bottom: 0.25rem;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+#navbar-category .nav-link:not(.active):hover,
+.project-category-nav .nav-link:not(.active):hover {
+    background-color: rgba(0, 123, 255, 0.08);
+}
+

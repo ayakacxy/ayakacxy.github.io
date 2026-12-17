@@ -4,31 +4,44 @@ lang: zh
 title: 开源项目
 navbar_title: 项目
 lang_toggle_url: /projects
-body_attr: >-
-  data-spy="scroll" data-target="#navbar-category" data-offset="100"
 ---
 
-<div class="row">
-    <div class="col-12 col-lg-10">
+<div class="d-md-none pt-3">
+    <div class="nav nav-pills project-category-nav flex-wrap">
+        <a class="nav-link active mr-1 mb-1" href="#all" data-category-filter="all" role="button">全部</a>
         {% for cat in site.data.projects.categories %}
         {% assign cat_items = site.data.projects.items | where: "category", cat.id %}
         {% if cat_items.size > 0 %}
-        <h2 class="pt-4" id="cat-{{ cat.id }}">{{ cat.title_zh | default: cat.title }}</h2>
-        <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
-            {% for item in cat_items %}
-                {% include widgets/project_item.html item=item hide_bottom_border=forloop.last %}
-            {% endfor %}
+        <a class="nav-link mr-1 mb-1" href="#cat-{{ cat.id }}" data-category-filter="{{ cat.id }}" role="button">{{ cat.title_zh | default: cat.title }}</a>
+        {% endif %}
+        {% endfor %}
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12 col-md-9 col-lg-10">
+        {% for cat in site.data.projects.categories %}
+        {% assign cat_items = site.data.projects.items | where: "category", cat.id %}
+        {% if cat_items.size > 0 %}
+        <div class="project-category-section" data-category="{{ cat.id }}" id="cat-{{ cat.id }}">
+            <h2 class="pt-4">{{ cat.title_zh | default: cat.title }}</h2>
+            <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+                {% for item in cat_items %}
+                    {% include widgets/project_item.html item=item hide_bottom_border=forloop.last %}
+                {% endfor %}
+            </div>
         </div>
         {% endif %}
         {% endfor %}
     </div>
 
-    <div class="col-2 d-none d-lg-block">
-        <div id="navbar-category" class="nav nav-pills flex-column sticky-top" style="top: 80px">
+    <div class="col-md-3 col-lg-2 d-none d-md-block">
+        <div id="navbar-category" class="nav nav-pills flex-column sticky-top pt-4 project-category-nav" style="top: 80px">
+            <a class="nav-link d-block active" href="#all" data-category-filter="all" role="button">全部</a>
             {% for cat in site.data.projects.categories %}
             {% assign cat_items = site.data.projects.items | where: "category", cat.id %}
             {% if cat_items.size > 0 %}
-            <a class="nav-link d-block" href="#cat-{{ cat.id }}">{{ cat.title_zh | default: cat.title }}</a>
+            <a class="nav-link d-block" href="#cat-{{ cat.id }}" data-category-filter="{{ cat.id }}" role="button">{{ cat.title_zh | default: cat.title }}</a>
             {% endif %}
             {% endfor %}
         </div>
