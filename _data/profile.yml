@@ -1,0 +1,69 @@
+primary_name: "Xiayu Chen"
+secondary_name: ""
+navbar_name: "Xiayu Chen"
+
+positions:
+- name: M.S. Student, Medical Imaging Center
+- name: University of Science and Technology of China (USTC)
+  logo: /assets/images/badges/ustc_logo.png
+
+email: "cxy20031013@mail.ustc.edu.cn"
+# cv_link: /assets/files/cv.pdf
+gscholar: "https://scholar.google.com/citations?user=cHp5XCAAAAAJ"
+github: ayakacxy
+# twitter: your_twitter_id  # Do not include the '@' symbol
+# wechat_qrcode: /assets/images/etc/wechat.jpg
+# wechat_prompt: >-
+#   Please tell me your <strong>name</strong> and <strong>affiliation</strong> when adding my WeChat. Thanks!
+# linkedin: your_linkedin_id
+# bilibili: "your_bilibili_uid"
+orcid: "0009-0000-5299-8288"
+researchgate: "https://www.researchgate.net/profile/Xiayu-Chen-7?ev=hdr_xprf"
+
+short_bio_text_justify: false
+short_bio: >-
+  <p>Hi! I am Xiayu Chen, a Master's student in Information and Communication Engineering at the School of Information Science and Technology, University of Science and Technology of China (USTC). I am a member of the <a href="https://institution.ustc.edu.cn/bmec/zh_CN/index/694366/list/index.htm" target="_blank">Medical Imaging Center</a> at USTC, fortunate to be advised by Prof. <a href="https://faculty.ustc.edu.cn/qiubensheng/zh_CN/index.htm" target="_blank">Bensheng Qiu</a> and Dr. <a href="https://faculty.ustc.edu.cn/wangyanming/zh_CN/index.htm" target="_blank">Yanming Wang</a>. Previously, I received my B.Eng. degree in Information Security from the School of Cyber Science and Technology at USTC.</p>
+  <p>My research lies at the intersection of <strong>computational neuroimaging</strong>, <strong>non-invasive neuromodulation</strong>, and <strong>artificial intelligence for healthcare</strong>, with a particular focus on:</p>
+  <ul class="mb-2">
+    <li><strong>Non-Invasive Neuromodulation &amp; Navigation:</strong> Personalized modeling, electric-field simulation, and targeting optimization algorithms for non-invasive brain stimulation (e.g., temporal interference stimulation).</li>
+    <li><strong>Computational Neuroimaging:</strong> High-performance multimodal MRI processing, brain segmentation, cortical surface reconstruction, image registration, and individualized head modeling.</li>
+    <li><strong>AI &amp; Biomedical Signal Processing:</strong> Deep learning and reinforcement learning methods for biomedical optimization and physiological signal analysis.</li>
+  </ul>
+  <p class="mb-0">I am always happy to connect with fellow researchers and discuss potential collaborations&mdash;feel free to reach out via email!</p>
+
+portrait_url: /assets/images/photos/portrait.jpg
+# portrait_caption: >-
+#   Add your portrait caption here if needed.
+
+education:
+- name: University of Science and Technology of China (USTC)
+  logo: /assets/images/badges/ustc_logo.png
+  dept: School of Information Science and Technology
+  position: M.S. Student in Information and Communication Engineering
+  date: Sep. 2025 - Present
+- name: University of Science and Technology of China (USTC)
+  logo: /assets/images/badges/ustc_logo.png
+  dept: School of Cyber Science and Technology
+  position: B.Eng. in Information Security
+  date: Sep. 2021 - Jun. 2025
+
+experience: []
+# Example:
+# - name: Research Lab / Company
+#   logo: /assets/images/badges/example.png
+#   dept: Department
+#   position: Research Intern
+#   date: Jun. 2025 - Sep. 2025
+
+awards:
+- name: National Scholarship for Graduate Students, Ministry of Education of China
+  date: "2026"
+- name: First Place, Investment Value Award, China Cybersecurity Innovation and Entrepreneurship Competition
+  date: Sep. 2024
+- name: First Prize & Most Innovative Value Award, National College Students Information Security Competition (CISCN)
+  date: Aug. 2024
+- name: Meritorious Winner (M Award), Mathematical Contest in Modeling (MCM)
+  date: May 2024
+
+service: []
+outreach: []

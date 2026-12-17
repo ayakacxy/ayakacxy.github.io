@@ -1,0 +1,27 @@
+{% assign item = include.item %}
+<div class="px-3 py-3 {% unless include.hide_bottom_border %}border-bottom border-gray{% endunless %}">
+    <div class="d-flex align-items-center flex-wrap">
+        <div class="mr-auto pr-2">
+            <a class="text-body font-weight-bold" target="_blank" href="{{ item.url }}">
+                <i class="fab fa-github mr-1 text-muted"></i>{{ item.name }}
+            </a>
+            {% if item.subtitle %}
+            <span class="text-muted small ml-2 d-none d-sm-inline">{{ item.subtitle }}</span>
+            {% endif %}
+        </div>
+        <div class="no-break pt-1 pt-sm-0">
+            <a class="github-button" href="{{ item.url }}" data-show-count="true" aria-label="Star {{ item.repo }} on GitHub">Star</a>
+        </div>
+    </div>
+    {% if item.description %}
+    <p class="mt-1 mb-2 small text-muted">{{ item.description }}</p>
+    {% endif %}
+    <div class="d-flex align-items-center flex-wrap">
+        <div>
+            {% for tag in item.tags %}
+            <span class="badge badge-pill project-tag mr-1">{{ tag }}</span>
+            {% endfor %}
+        </div>
+        <a class="small ml-2" target="_blank" href="{{ item.url }}">[GitHub]</a>
+    </div>
+</div>

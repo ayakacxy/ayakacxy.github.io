@@ -1,0 +1,76 @@
+categories:
+  - id: neuromodulation
+    title: Non-Invasive Neuromodulation
+  - id: neuroimaging
+    title: Computational Neuroimaging
+
+items:
+  - name: TIS_envelope
+    subtitle: Multi-Backend Temporal Interference Stimulation Envelope Solver
+    category: neuromodulation
+    selected: false
+    repo: ayakacxy/TIS_envelope
+    url: https://github.com/ayakacxy/TIS_envelope
+    description: >-
+      A fast, multi-backend solver for maximum and directional temporal interference stimulation (TIS) envelopes on CPU and GPU, supporting Numba, Apple Metal/MLX, PyTorch, JAX, and CuPy.
+    tags:
+      - Python
+      - CUDA / Metal
+      - PyTorch / JAX
+      - TIS
+
+  - name: head2field
+    subtitle: Subject-Specific Lead-Field Prediction via Neural Fields
+    category: neuromodulation
+    selected: true
+    repo: ayakacxy/head2field
+    url: https://github.com/ayakacxy/head2field
+    description: >-
+      Official implementation of Head2Field, a structural MRI-based neural field framework for rapid, subject-specific lead-field prediction in transcranial electrical stimulation (TES).
+    tags:
+      - Python
+      - PyTorch
+      - Neural Fields
+      - Lead-Field
+
+  - name: Fast_ANTs
+    subtitle: GPU- & Multithreaded-Accelerated Medical Image Registration
+    category: neuroimaging
+    selected: true
+    repo: ayakacxy/Fast_ANTs
+    url: https://github.com/ayakacxy/Fast_ANTs
+    description: >-
+      Accelerated Python implementation of ANTs medical image registration (rigid, affine, and SyN) supporting multithreaded CPU, Apple Metal, and NVIDIA CUDA backends.
+    tags:
+      - Python
+      - CUDA / Metal
+      - Image Registration
+      - MRI
+
+  - name: cat-surface-gpu
+    subtitle: Cross-Platform Cortical Surface Inflation & Registration
+    category: neuroimaging
+    selected: false
+    repo: ayakacxy/cat-surface-gpu
+    url: https://github.com/ayakacxy/cat-surface-gpu
+    description: >-
+      Cross-platform Python implementation of CAT-Surface spherical inflation and cortical surface registration across CPU, NVIDIA CUDA, and Apple Metal backends.
+    tags:
+      - Python
+      - CUDA / Metal
+      - Cortical Surface
+      - SimNIBS
+
+  - name: dwi2cond-xp
+    subtitle: FSL-Free DTI-to-Conductivity Workflow for SimNIBS 4.6
+    category: neuroimaging
+    selected: true
+    repo: ayakacxy/dwi2cond-xp
+    url: https://github.com/ayakacxy/dwi2cond-xp
+    description: >-
+      Cross-platform, FSL-free diffusion MRI preprocessing and DTI-to-conductivity tensor pipeline tailored for anisotropic finite-element head modeling in SimNIBS 4.6.
+    tags:
+      - Python
+      - Diffusion MRI
+      - DTI
+      - SimNIBS

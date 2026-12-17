@@ -1,0 +1,34 @@
+---
+layout: default
+title : Projects
+navbar_title: Projects
+body_attr: >-
+  data-spy="scroll" data-target="#navbar-category" data-offset="100"
+---
+
+<div class="row">
+    <div class="col-12 col-lg-10">
+        {% for cat in site.data.projects.categories %}
+        {% assign cat_items = site.data.projects.items | where: "category", cat.id %}
+        {% if cat_items.size > 0 %}
+        <h2 class="pt-4" id="cat-{{ cat.id }}">{{ cat.title }}</h2>
+        <div class="my-0 p-0 bg-white shadow-sm rounded-xl">
+            {% for item in cat_items %}
+                {% include widgets/project_item.html item=item hide_bottom_border=forloop.last %}
+            {% endfor %}
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <div class="col-2 d-none d-lg-block">
+        <div id="navbar-category" class="nav nav-pills flex-column sticky-top" style="top: 80px">
+            {% for cat in site.data.projects.categories %}
+            {% assign cat_items = site.data.projects.items | where: "category", cat.id %}
+            {% if cat_items.size > 0 %}
+            <a class="nav-link d-block" href="#cat-{{ cat.id }}">{{ cat.title }}</a>
+            {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
