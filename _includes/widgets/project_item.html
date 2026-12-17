@@ -21,7 +21,7 @@
         </div>
         <div class="no-break pt-1 pt-sm-0">
             <a class="btn btn-sm btn-outline-secondary project-star-btn" href="{{ item.url }}" target="_blank" rel="noopener noreferrer" data-github-repo="{{ item.repo }}" aria-label="Star {{ item.repo }} on GitHub">
-                <i class="far fa-star mr-1"></i>Star<span class="project-star-count d-none ml-1"></span>
+                <i class="far fa-star mr-1"></i>Star<span class="project-star-count{% unless item.stars %} d-none{% endunless %} ml-1">{{ item.stars }}</span>
             </a>
         </div>
     </div>

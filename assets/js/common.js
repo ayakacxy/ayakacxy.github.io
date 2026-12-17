@@ -164,32 +164,46 @@
             if (!repo || !countEl) return;
 
             var cacheKey = 'gh_stars_' + repo;
-            function renderCount(n) {
-                if (typeof n !== 'number' || isNaN(n)) return;
-                countEl.textContent = String(n);
+            function renderCount(val) {
+                var text = String(val == null ? '' : val).trim();
+                if (!text || /invalid|not found|error/i.test(text)) return;
+                countEl.textContent = text;
                 countEl.classList.remove('d-none');
             }
 
             try {
                 var cached = window.sessionStorage && window.sessionStorage.getItem(cacheKey);
-                if (cached !== null) {
-                    renderCount(parseInt(cached, 10));
+                if (cached !== null && cached !== '') {
+                    renderCount(cached);
                     return;
                 }
             } catch (e) {}
 
+            function saveCache(text) {
+                try {
+                    if (window.sessionStorage) {
+                        window.sessionStorage.setItem(cacheKey, String(text));
+                    }
+                } catch (e) {}
+            }
+
             if (window.fetch) {
-                window.fetch('https://api.github.com/repos/' + repo)
+                window.fetch('https://img.shields.io/github/stars/' + repo + '.json')
                     .then(function (resp) { return resp.ok ? resp.json() : null; })
                     .then(function (data) {
-                        if (data && typeof data.stargazers_count === 'number') {
-                            renderCount(data.stargazers_count);
-                            try {
-                                if (window.sessionStorage) {
-                                    window.sessionStorage.setItem(cacheKey, String(data.stargazers_count));
-                                }
-                            } catch (e) {}
+                        if (data && data.value && !/invalid|not found|error/i.test(String(data.value))) {
+                            renderCount(data.value);
+                            saveCache(data.value);
+                            return;
                         }
+                        return window.fetch('https://api.github.com/repos/' + repo)
+                            .then(function (resp2) { return resp2.ok ? resp2.json() : null; })
+                            .then(function (data2) {
+                                if (data2 && typeof data2.stargazers_count === 'number') {
+                                    renderCount(data2.stargazers_count);
+                                    saveCache(data2.stargazers_count);
+                                }
+                            });
                     })
                     .catch(function () {});
             }
