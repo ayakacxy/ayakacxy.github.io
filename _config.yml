@@ -24,6 +24,7 @@ plugins:
 # The following items will not be processed, by default. Create a custom list
 # to override the default setting.
 exclude:
+  - ayakacxy/
   - Gemfile
   - Gemfile.lock
   - README.md
