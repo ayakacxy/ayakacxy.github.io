@@ -1,20 +1,30 @@
 {% assign item = include.item %}
+{% if page.lang == 'zh' and item.subtitle_zh %}
+{% assign item_subtitle = item.subtitle_zh %}
+{% else %}
+{% assign item_subtitle = item.subtitle %}
+{% endif %}
+{% if page.lang == 'zh' and item.description_zh %}
+{% assign item_description = item.description_zh %}
+{% else %}
+{% assign item_description = item.description %}
+{% endif %}
 <div class="px-3 py-3 {% unless include.hide_bottom_border %}border-bottom border-gray{% endunless %}">
     <div class="d-flex align-items-center flex-wrap">
         <div class="mr-auto pr-2">
             <a class="text-body font-weight-bold" target="_blank" href="{{ item.url }}">
                 <i class="fab fa-github mr-1 text-muted"></i>{{ item.name }}
             </a>
-            {% if item.subtitle %}
-            <span class="text-muted small ml-2 d-none d-sm-inline">{{ item.subtitle }}</span>
+            {% if item_subtitle %}
+            <span class="text-muted small ml-2 d-none d-sm-inline">{{ item_subtitle }}</span>
             {% endif %}
         </div>
         <div class="no-break pt-1 pt-sm-0">
             <a class="github-button" href="{{ item.url }}" data-show-count="true" aria-label="Star {{ item.repo }} on GitHub">Star</a>
         </div>
     </div>
-    {% if item.description %}
-    <p class="mt-1 mb-2 small text-muted">{{ item.description }}</p>
+    {% if item_description %}
+    <p class="mt-1 mb-2 small text-muted">{{ item_description }}</p>
     {% endif %}
     <div class="d-flex align-items-center flex-wrap">
         <div>

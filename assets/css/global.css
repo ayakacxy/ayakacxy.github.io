@@ -1,6 +1,6 @@
 @charset "utf-8";
 body {
-    font-family: "Lato", sans-serif;
+    font-family: "Lato", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
     font-weight: 400;
     padding-top: 5.0rem;
 }
@@ -113,5 +113,34 @@ div.lazy {
     font-weight: 500;
     font-size: 0.72rem;
     padding: 0.25rem 0.55rem;
+}
+
+.bib-box {
+    border-color: #e9ecef !important;
+}
+
+.bib-code {
+    font-family: "Source Code Pro", monospace;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #495057;
+}
+
+.bib-action-btn {
+    font-size: 0.72rem;
+}
+
+.lang-switch-link {
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 0.35rem;
+    padding: 0.22rem 0.6rem !important;
+    font-size: 0.88rem;
+}
+
+.lang-switch-link:hover {
+    border-color: rgba(255, 255, 255, 0.55);
+    color: #ffffff !important;
 }
 

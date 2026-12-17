@@ -1,8 +1,24 @@
-{% if site.data.profile.education and site.data.profile.education.size > 0 %}
+{% if page.lang == 'zh' %}
+{% assign profile = site.data.profile_zh %}
+{% assign title_edu = "教育经历" %}
+{% assign title_exp = "经历" %}
+{% assign title_srv = "学术服务" %}
+{% assign title_out = "科普与社会活动" %}
+{% assign title_awd = "荣誉与奖励" %}
+{% else %}
+{% assign profile = site.data.profile %}
+{% assign title_edu = "Education" %}
+{% assign title_exp = "Experience" %}
+{% assign title_srv = "Service" %}
+{% assign title_out = "Outreach" %}
+{% assign title_awd = "Honors & Awards" %}
+{% endif %}
+
+{% if profile.education and profile.education.size > 0 %}
 <div class="my-3 bg-white shadow-sm rounded-xl">
-    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-graduation-cap"></i> Education</h6>
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-graduation-cap"></i> {{ title_edu }}</h6>
     <div class="px-3 pb-1 small">
-        {% for item in site.data.profile.education %}
+        {% for item in profile.education %}
         <div class="media py-2 {% unless forloop.first %}border-top border-gray{% endunless %}">
             {% if item.logo %}
             <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" class="edu-logo mr-3 mt-1">
@@ -23,11 +39,11 @@
 </div>
 {% endif %}
 
-{% if site.data.profile.experience and site.data.profile.experience.size > 0 %}
+{% if profile.experience and profile.experience.size > 0 %}
 <div class="my-3 bg-white shadow-sm rounded-xl">
-    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-briefcase"></i> Experience</h6>
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-briefcase"></i> {{ title_exp }}</h6>
     <div class="px-3 pb-1 small">
-        {% for item in site.data.profile.experience %}
+        {% for item in profile.experience %}
         <div class="media py-2 {% unless forloop.first %}border-top border-gray{% endunless %}">
             <img src="{{ item.logo | relative_url }}" alt="{{ item.name }}" style="width: 18px;" class="mr-2 mt-1">
             <div class="media-body">
@@ -44,11 +60,11 @@
 </div>
 {% endif %}
 
-{% if site.data.profile.service and site.data.profile.service.size > 0 %}
+{% if profile.service and profile.service.size > 0 %}
 <div class="my-3 bg-white shadow-sm rounded-xl">
-    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-handshake"></i> Service</h6>
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-handshake"></i> {{ title_srv }}</h6>
     <div class="px-3 pb-1 small">
-        {% for item in site.data.profile.service %}
+        {% for item in profile.service %}
         <div class="py-2 d-flex">
             <div>{{ item.name }}</div>
             <div class="ml-auto mt-auto no-break text-muted"><em>{{ item.date }}</em></div>
@@ -58,11 +74,11 @@
 </div>
 {% endif %}
 
-{% if site.data.profile.outreach and site.data.profile.outreach.size > 0 %}
+{% if profile.outreach and profile.outreach.size > 0 %}
 <div class="my-3 bg-white shadow-sm rounded-xl">
-    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-bullhorn"></i> Outreach</h6>
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-bullhorn"></i> {{ title_out }}</h6>
     <div class="px-3 pb-1 small">
-        {% for item in site.data.profile.outreach %}
+        {% for item in profile.outreach %}
         <div class="py-2 d-flex">
             <div>
                 {{ item.name }}
@@ -77,11 +93,11 @@
 </div>
 {% endif %}
 
-{% if site.data.profile.awards and site.data.profile.awards.size > 0 %}
+{% if profile.awards and profile.awards.size > 0 %}
 <div class="my-3 bg-white shadow-sm rounded-xl">
-    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-trophy"></i> Honors & Awards</h6>
+    <h6 class="p-3 mb-0 border-bottom border-gray"><i class="fas fa-trophy"></i> {{ title_awd }}</h6>
     <div class="px-3 pb-1 small">
-        {% for item in site.data.profile.awards %}
+        {% for item in profile.awards %}
         <div class="py-2 d-flex">
             <div>{{ item.name }}</div>
             <div class="ml-auto mt-auto pl-3 no-break text-muted"><em>{{ item.date }}</em></div>

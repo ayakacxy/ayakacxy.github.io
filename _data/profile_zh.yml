@@ -1,0 +1,54 @@
+primary_name: "陈夏雨"
+secondary_name: "Xiayu Chen"
+navbar_name: "陈夏雨"
+
+positions:
+- name: 硕士研究生，医学影像中心
+- name: 中国科学技术大学（USTC）
+  logo: /assets/images/badges/ustc_logo.png
+
+email: "cxy20031013@mail.ustc.edu.cn"
+gscholar: "https://scholar.google.com/citations?user=cHp5XCAAAAAJ"
+github: ayakacxy
+orcid: "0009-0000-5299-8288"
+researchgate: "https://www.researchgate.net/profile/Xiayu-Chen-7?ev=hdr_xprf"
+
+short_bio_text_justify: false
+short_bio: >-
+  <p>你好！我是陈夏雨，现为中国科学技术大学信息科学技术学院信息与通信工程专业硕士研究生，隶属于中科大<a href="https://institution.ustc.edu.cn/bmec/zh_CN/index/694366/list/index.htm" target="_blank">医学影像中心</a>，师从<a href="https://faculty.ustc.edu.cn/qiubensheng/zh_CN/index.htm" target="_blank">邱本胜</a>教授与<a href="https://faculty.ustc.edu.cn/wangyanming/zh_CN/index.htm" target="_blank">王艳明</a>特任副研究员。此前，我于中国科学技术大学网络空间安全学院获得信息安全专业工学学士学位。</p>
+  <p>我的研究兴趣位于<strong>计算神经影像</strong>、<strong>无创神经调控</strong>与<strong>医学人工智能</strong>的交叉领域，重点关注以下方向：</p>
+  <ul class="mb-2">
+    <li><strong>无创神经调控与导航算法：</strong>面向无创脑刺激（如时间干涉刺激等）的个体化头建模、电场仿真以及靶点聚焦优化算法研究。</li>
+    <li><strong>计算神经影像：</strong>高性能多模态磁共振影像处理、脑组织分割、大脑皮层表面重建、医学图像配准与个体化头模构建。</li>
+    <li><strong>人工智能与生物医学信号处理：</strong>面向生物医学优化与生理信号分析的深度学习及强化学习方法研究。</li>
+  </ul>
+  <p class="mb-0">非常期待与各位老师、同学及研究者交流科研想法、探讨潜在合作，欢迎随时通过邮件联系！</p>
+
+portrait_url: /assets/images/photos/portrait.jpg
+
+education:
+- name: 中国科学技术大学（USTC）
+  logo: /assets/images/badges/ustc_logo.png
+  dept: 信息科学技术学院
+  position: 信息与通信工程 硕士研究生
+  date: 2025年9月 - 至今
+- name: 中国科学技术大学（USTC）
+  logo: /assets/images/badges/ustc_logo.png
+  dept: 网络空间安全学院
+  position: 信息安全 工学学士
+  date: 2021年9月 - 2025年6月
+
+experience: []
+
+awards:
+- name: 硕士研究生国家奖学金（中华人民共和国教育部）
+  date: 2026年10月
+- name: 全国网络安全创新创业大赛 投资价值奖 第一名
+  date: 2024年9月
+- name: 全国大学生信息安全竞赛（CISCN）一等奖 &amp; 最具创新价值奖
+  date: 2024年8月
+- name: 美国大学生数学建模竞赛（MCM）一等奖（Meritorious Winner）
+  date: 2024年5月
+
+service: []
+outreach: []

@@ -1,17 +1,35 @@
+{% if page.lang == 'zh' %}
+{% assign is_zh = true %}
+{% assign brand_name = site.data.profile_zh.navbar_name %}
+{% assign brand_url = '/zh/' %}
+{% assign nav_pages = site.data.navigation_zh.pages %}
+{% else %}
+{% assign is_zh = false %}
+{% assign brand_name = site.data.profile.navbar_name %}
+{% assign brand_url = '/' %}
+{% assign nav_pages = site.data.navigation.pages %}
+{% endif %}
 <nav class="navbar navbar-expand-sm navbar-dark bg-dark fixed-top mb-5 shadow-sm">
     <div class="{% if page.container_class %}{{ page.container_class }}{% else %}container-lg{% endif %}">
-        <a class="navbar-brand"><strong>{{site.data.profile.navbar_name}}</strong></a>
+        <a class="navbar-brand" href="{{ brand_url | relative_url }}"><strong>{{ brand_name }}</strong></a>
         <button class="navbar-toggler" style="font-size: 1em; padding: 0.5em;" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-            <i class="fas fa-map"></i> Menu
+            <i class="fas fa-map"></i> {% if is_zh %}菜单{% else %}Menu{% endif %}
         </button>
 
         <div class="collapse navbar-collapse" id="navbarResponsive">
-            <ul class="navbar-nav ml-auto">
-                {% for item in site.data.navigation.pages %}
+            <ul class="navbar-nav ml-auto align-items-sm-center">
+                {% for item in nav_pages %}
                 <li class="nav-item {% if item.name == page.navbar_title %}active{% endif %}">
                     <a class="nav-link" href="{{ item.url | relative_url }}">{{ item.name }}</a>
                 </li>
                 {% endfor %}
+                {% if page.lang_toggle_url %}
+                <li class="nav-item ml-sm-2">
+                    <a class="nav-link lang-switch-link" href="{{ page.lang_toggle_url | relative_url }}">
+                        <i class="fas fa-globe mr-1"></i>{% if is_zh %}EN{% else %}中文{% endif %}
+                    </a>
+                </li>
+                {% endif %}
             </ul>
         </div>
     </div>

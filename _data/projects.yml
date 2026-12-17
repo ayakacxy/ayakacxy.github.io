@@ -1,18 +1,23 @@
 categories:
   - id: neuromodulation
     title: Non-Invasive Neuromodulation
+    title_zh: 无创神经调控
   - id: neuroimaging
     title: Computational Neuroimaging
+    title_zh: 计算神经影像
 
 items:
   - name: TIS_envelope
     subtitle: Multi-Backend Temporal Interference Stimulation Envelope Solver
+    subtitle_zh: 多后端时间干涉刺激包络求解器
     category: neuromodulation
     selected: false
     repo: ayakacxy/TIS_envelope
     url: https://github.com/ayakacxy/TIS_envelope
     description: >-
       A fast, multi-backend solver for maximum and directional temporal interference stimulation (TIS) envelopes on CPU and GPU, supporting Numba, Apple Metal/MLX, PyTorch, JAX, and CuPy.
+    description_zh: >-
+      面向 CPU 与 GPU 的高性能时间干涉刺激（TIS）最大及方向性包络求解器，支持 Numba、Apple Metal/MLX、PyTorch、JAX 与 CuPy 多后端加速。
     tags:
       - Python
       - CUDA / Metal
@@ -21,12 +26,15 @@ items:
 
   - name: head2field
     subtitle: Subject-Specific Lead-Field Prediction via Neural Fields
+    subtitle_zh: 基于神经场的个体化头模导联场预测框架
     category: neuromodulation
     selected: true
     repo: ayakacxy/head2field
     url: https://github.com/ayakacxy/head2field
     description: >-
       Official implementation of Head2Field, a structural MRI-based neural field framework for rapid, subject-specific lead-field prediction in transcranial electrical stimulation (TES).
+    description_zh: >-
+      Head2Field 官方代码实现——基于结构 MRI 的神经场框架，用于经颅电刺激（TES）中个体化导联场的快速预测。
     tags:
       - Python
       - PyTorch
@@ -35,12 +43,15 @@ items:
 
   - name: Fast_ANTs
     subtitle: GPU- & Multithreaded-Accelerated Medical Image Registration
+    subtitle_zh: 支持 GPU 与多线程加速的医学图像配准工具
     category: neuroimaging
     selected: true
     repo: ayakacxy/Fast_ANTs
     url: https://github.com/ayakacxy/Fast_ANTs
     description: >-
       Accelerated Python implementation of ANTs medical image registration (rigid, affine, and SyN) supporting multithreaded CPU, Apple Metal, and NVIDIA CUDA backends.
+    description_zh: >-
+      ANTs 医学图像配准（刚性、仿射与 SyN 非线性配准）的 Python 高性能实现，支持多线程 CPU、Apple Metal 与 NVIDIA CUDA 后端。
     tags:
       - Python
       - CUDA / Metal
@@ -49,12 +60,15 @@ items:
 
   - name: cat-surface-gpu
     subtitle: Cross-Platform Cortical Surface Inflation & Registration
+    subtitle_zh: 跨平台大脑皮层表面膨胀与配准工具
     category: neuroimaging
     selected: false
     repo: ayakacxy/cat-surface-gpu
     url: https://github.com/ayakacxy/cat-surface-gpu
     description: >-
       Cross-platform Python implementation of CAT-Surface spherical inflation and cortical surface registration across CPU, NVIDIA CUDA, and Apple Metal backends.
+    description_zh: >-
+      CAT-Surface 球面膨胀与皮层表面配准的跨平台 Python 实现，支持 CPU、NVIDIA CUDA 与 Apple Metal 后端加速。
     tags:
       - Python
       - CUDA / Metal
@@ -63,12 +77,15 @@ items:
 
   - name: dwi2cond-xp
     subtitle: FSL-Free DTI-to-Conductivity Workflow for SimNIBS 4.6
+    subtitle_zh: 面向 SimNIBS 4.6 的无 FSL 扩散张量成像电导率建模流程
     category: neuroimaging
     selected: true
     repo: ayakacxy/dwi2cond-xp
     url: https://github.com/ayakacxy/dwi2cond-xp
     description: >-
       Cross-platform, FSL-free diffusion MRI preprocessing and DTI-to-conductivity tensor pipeline tailored for anisotropic finite-element head modeling in SimNIBS 4.6.
+    description_zh: >-
+      跨平台、无需依赖 FSL 的扩散 MRI 预处理与 DTI 至电导率张量转换流程，专为 SimNIBS 4.6 各向异性有限元头模型构建而设计。
     tags:
       - Python
       - Diffusion MRI

@@ -1,15 +1,26 @@
 {% assign projects = site.data.projects.items | where: "selected", true %}
+{% if page.lang == 'zh' %}
+{% assign proj_url = '/zh/projects' %}
+{% assign proj_heading = '开源项目' %}
+{% assign view_all_label = '查看全部' %}
+{% assign all_proj_label = '全部项目' %}
+{% else %}
+{% assign proj_url = '/projects' %}
+{% assign proj_heading = 'Open-Source Projects' %}
+{% assign view_all_label = 'view all' %}
+{% assign all_proj_label = 'All projects' %}
+{% endif %}
 {% if projects and projects.size > 0 %}
 <div class="my-3 p-0 bg-white shadow-sm rounded-xl">
     <h6 class="border-bottom border-gray p-3 mb-0">
-        <i class="fas fa-code-branch"></i> Open-Source Projects
-        <a href="{{ 'projects' | relative_url }}">(view all <i class="fas fa-angle-double-right"></i>)</a>
+        <i class="fas fa-code-branch"></i> {{ proj_heading }}
+        <a href="{{ proj_url | relative_url }}">({{ view_all_label }} <i class="fas fa-angle-double-right"></i>)</a>
     </h6>
     {% for item in projects %}
         {% include widgets/project_item.html item=item hide_bottom_border=false %}
     {% endfor %}
     <h6 class="d-block p-3 mt-0 text-right">
-        <a href="{{ 'projects' | relative_url }}">All projects <i class="fas fa-angle-double-right"></i></a>
+        <a href="{{ proj_url | relative_url }}">{{ all_proj_label }} <i class="fas fa-angle-double-right"></i></a>
     </h6>
 </div>
 {% endif %}

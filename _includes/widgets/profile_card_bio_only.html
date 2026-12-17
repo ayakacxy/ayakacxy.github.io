@@ -1,3 +1,8 @@
+{% if page.lang == 'zh' %}
+{% assign profile = site.data.profile_zh %}
+{% else %}
+{% assign profile = site.data.profile %}
+{% endif %}
 <div class="mt-3 d-md-none"></div>
 <div class="row">
     <div class="col">
@@ -5,16 +10,16 @@
             <div class="card-body p-4">
                 <div class="row px-3 pt-3">
                     <div class="col h3">
-                        About Me
+                        {% if page.lang == 'zh' %}个人简介{% else %}About Me{% endif %}
                     </div>
                 </div>
                 <div class="row p-3">
                     <div class="col">
-                        <div class="text-profile-bio mt-0" {% if site.data.profile.short_bio_text_justify %}style="text-align: justify;"{% endif %}>
-                            {{ site.data.profile.short_bio }}
+                        <div class="text-profile-bio mt-0" {% if profile.short_bio_text_justify %}style="text-align: justify;"{% endif %}>
+                            {{ profile.short_bio }}
                         </div>
-                        {% if site.data.profile.cv_link %}
-                            <a target="_blank" href="{{ site.data.profile.cv_link | relative_url }}"><i class="fas fa-file-alt"></i> Curriculum Vitae</a> <br/>
+                        {% if profile.cv_link %}
+                            <a target="_blank" href="{{ profile.cv_link | relative_url }}"><i class="fas fa-file-alt"></i> {% if page.lang == 'zh' %}个人简历{% else %}Curriculum Vitae{% endif %}</a> <br/>
                         {% endif %}
                     </div>
         

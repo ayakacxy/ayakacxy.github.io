@@ -39,4 +39,45 @@ $(function () {
     $(".lazy").on("load", function () {
         $grid.masonry('layout');
     });
+
+    $(document).on('click', '.bib-copy-btn', function () {
+        var $btn = $(this);
+        var targetId = $btn.data('bib-target');
+        var codeEl = document.getElementById(targetId);
+        if (!codeEl) return;
+        var text = codeEl.innerText || codeEl.textContent;
+
+        function markCopied() {
+            var origHtml = $btn.data('orig-html');
+            if (!origHtml) {
+                origHtml = $btn.html();
+                $btn.data('orig-html', origHtml);
+            }
+            $btn.html('<i class="fas fa-check"></i> Copied!');
+            setTimeout(function () {
+                $btn.html(origHtml);
+            }, 1500);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+                fallbackCopy(text);
+                markCopied();
+            });
+        } else {
+            fallbackCopy(text);
+            markCopied();
+        }
+
+        function fallbackCopy(val) {
+            var ta = document.createElement('textarea');
+            ta.value = val;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            document.body.removeChild(ta);
+        }
+    });
 })

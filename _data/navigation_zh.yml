@@ -1,0 +1,7 @@
+pages:
+- name: 首页
+  url: /zh/
+- name: 论文
+  url: /zh/publications
+- name: 项目
+  url: /zh/projects

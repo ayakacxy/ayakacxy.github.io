@@ -1,4 +1,5 @@
 {% assign item = include.item %}
+{% assign bib_slug = item.id | slugify %}
 <div class="d-none d-md-block">
     <div class="row no-gutters {% unless include.hide_bottom_border %}border-bottom{% endunless %} border-gray">
         <div class="col-md-4 col-xl-3 mb-md-0 p-md-3">
@@ -22,7 +23,27 @@
                 <a target="_blank" href="{{ link[1] }}">[{{ link[0] }}]</a>
                 {% endif %}
                 {% endfor %}
+                {% if item.bibtex %}
+                <a data-toggle="collapse" href="#bib-desktop-{{ bib_slug }}" role="button" aria-expanded="false" aria-controls="bib-desktop-{{ bib_slug }}">[BibTeX]</a>
+                {% endif %}
             </p>
+
+            {% if item.bibtex %}
+            <div class="collapse mt-2" id="bib-desktop-{{ bib_slug }}">
+                <div class="bib-box p-2 rounded border bg-light">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <span class="small font-weight-bold text-muted">BibTeX</span>
+                        <div>
+                            {% if item.bib_file %}
+                            <a class="btn btn-sm btn-outline-secondary py-0 px-2 mr-1 bib-action-btn" href="{{ item.bib_file | relative_url }}" download><i class="fas fa-download"></i> .bib</a>
+                            {% endif %}
+                            <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 bib-action-btn bib-copy-btn" data-bib-target="bib-code-desktop-{{ bib_slug }}"><i class="far fa-copy"></i> Copy</button>
+                        </div>
+                    </div>
+                    <pre class="mb-0 bib-code" id="bib-code-desktop-{{ bib_slug }}"><code>{{ item.bibtex | escape }}</code></pre>
+                </div>
+            </div>
+            {% endif %}
 
         </div>
     </div>
@@ -46,7 +67,27 @@
                     <a target="_blank" href="{{ link[1] }}">[{{ link[0] }}]</a>
                     {% endif %}
                     {% endfor %}
+                    {% if item.bibtex %}
+                    <a data-toggle="collapse" href="#bib-mobile-{{ bib_slug }}" role="button" aria-expanded="false" aria-controls="bib-mobile-{{ bib_slug }}">[BibTeX]</a>
+                    {% endif %}
                 </p>
+
+                {% if item.bibtex %}
+                <div class="collapse mt-2" id="bib-mobile-{{ bib_slug }}">
+                    <div class="bib-box p-2 rounded border bg-light">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <span class="small font-weight-bold text-muted">BibTeX</span>
+                            <div>
+                                {% if item.bib_file %}
+                                <a class="btn btn-sm btn-outline-secondary py-0 px-2 mr-1 bib-action-btn" href="{{ item.bib_file | relative_url }}" download><i class="fas fa-download"></i> .bib</a>
+                                {% endif %}
+                                <button type="button" class="btn btn-sm btn-outline-secondary py-0 px-2 bib-action-btn bib-copy-btn" data-bib-target="bib-code-mobile-{{ bib_slug }}"><i class="far fa-copy"></i> Copy</button>
+                            </div>
+                        </div>
+                        <pre class="mb-0 bib-code" id="bib-code-mobile-{{ bib_slug }}"><code>{{ item.bibtex | escape }}</code></pre>
+                    </div>
+                </div>
+                {% endif %}
             </div>
         </div>
     </div>
