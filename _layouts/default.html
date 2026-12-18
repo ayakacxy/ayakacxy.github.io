@@ -35,17 +35,20 @@
     <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" integrity="sha384-43gviWU0YVjaDtb/GhzOouOXtZMP/7XUzwPTstBeZFe/+rCMvRwr4yROQP43s0Xk" crossorigin="anonymous"></script>
     <script>
         document.addEventListener("DOMContentLoaded", function() {
-            renderMathInElement(document.body, {
-              delimiters: [
-                  {left: '$$', right: '$$', display: true},
-                  {left: '$', right: '$', display: false}
-              ],
-              throwOnError : false
-            });
+            if (typeof renderMathInElement === 'function') {
+                renderMathInElement(document.body, {
+                  delimiters: [
+                      {left: '$$', right: '$$', display: true},
+                      {left: '$', right: '$', display: false}
+                  ],
+                  throwOnError : false
+                });
+            }
         });
     </script>
+    <script type="application/json" id="site-publications-data">[{% for pub in site.publications %}{"doi":{{ pub.doi | default: "" | downcase | jsonify }},"citations":{{ pub.citations | default: 0 | plus: 0 }},"years":{% if pub.citations_by_year %}{{ pub.citations_by_year | jsonify }}{% else %}{}{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]</script>
     <script src="{{ '/assets/js/common.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
     <script src="{{ '/assets/js/bubble_visual_hash.js' | relative_url }}"></script>
-    <script src="{{ '/assets/js/semantic_scholar_citation_count.js' | relative_url }}"></script>
+    <script src="{{ '/assets/js/citation_metrics.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
 </body>
 </html>

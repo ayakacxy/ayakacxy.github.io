@@ -1,0 +1,25 @@
+{%- assign stat_total_citations = 0 -%}
+{%- assign stat_i10_index = 0 -%}
+{%- assign stat_pub_count = site.publications | size -%}
+{%- for p in site.publications -%}
+  {%- assign c = p.citations | default: 0 | plus: 0 -%}
+  {%- assign stat_total_citations = stat_total_citations | plus: c -%}
+  {%- if c >= 10 -%}
+    {%- assign stat_i10_index = stat_i10_index | plus: 1 -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign stat_h_index = 0 -%}
+{%- if stat_pub_count > 0 -%}
+  {%- for h in (1..stat_pub_count) -%}
+    {%- assign qual = 0 -%}
+    {%- for p in site.publications -%}
+      {%- assign c = p.citations | default: 0 | plus: 0 -%}
+      {%- if c >= h -%}
+        {%- assign qual = qual | plus: 1 -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if qual >= h -%}
+      {%- assign stat_h_index = h -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}

@@ -1,0 +1,52 @@
+{% include widgets/compute_citation_stats.html %}
+{% if page.lang == 'zh' %}
+{% assign metrics_profile = site.data.profile_zh %}
+{% assign card_title = '引用统计' %}
+{% assign label_cit = '总引用' %}
+{% assign label_h = 'h-index' %}
+{% assign label_i10 = 'i10-index' %}
+{% assign label_chart = '按年引用' %}
+{% assign label_source = '数据来源：OpenAlex' %}
+{% else %}
+{% assign metrics_profile = site.data.profile %}
+{% assign card_title = 'Citation Metrics' %}
+{% assign label_cit = 'Citations' %}
+{% assign label_h = 'h-index' %}
+{% assign label_i10 = 'i10-index' %}
+{% assign label_chart = 'Citations per Year' %}
+{% assign label_source = 'Source: OpenAlex' %}
+{% endif %}
+<div class="bg-white shadow-sm rounded-xl citation-metrics-card">
+    <h6 class="p-3 mb-0 border-bottom border-gray d-flex align-items-center justify-content-between">
+        <span><i class="fas fa-chart-bar mr-1"></i>{{ card_title }}</span>
+        {% if metrics_profile.gscholar %}
+        <a href="{{ metrics_profile.gscholar }}" target="_blank" rel="noopener noreferrer" class="text-muted" title="Google Scholar">
+            <i class="ai ai-google-scholar"></i>
+        </a>
+        {% endif %}
+    </h6>
+    <div class="row no-gutters text-center py-2 border-bottom border-gray">
+        <div class="col-4 border-right border-gray px-1">
+            <div class="citation-metric-val" data-metric="citations">{{ stat_total_citations }}</div>
+            <div class="citation-metric-label">{{ label_cit }}</div>
+        </div>
+        <div class="col-4 border-right border-gray px-1">
+            <div class="citation-metric-val" data-metric="h-index">{{ stat_h_index }}</div>
+            <div class="citation-metric-label">{{ label_h }}</div>
+        </div>
+        <div class="col-4 px-1">
+            <div class="citation-metric-val" data-metric="i10-index">{{ stat_i10_index }}</div>
+            <div class="citation-metric-label">{{ label_i10 }}</div>
+        </div>
+    </div>
+    <div class="px-3 pt-2 pb-2">
+        <div class="citation-chart-title text-muted mb-1">{{ label_chart }}</div>
+        <div class="citation-chart-bars" data-citation-chart></div>
+    </div>
+    <div class="px-3 py-2 border-top border-gray d-flex justify-content-between align-items-center citation-card-footer text-muted">
+        <span>{{ label_source }}</span>
+        {% if metrics_profile.gscholar %}
+        <a href="{{ metrics_profile.gscholar }}" target="_blank" rel="noopener noreferrer">Google Scholar <i class="fas fa-external-link-alt ml-1"></i></a>
+        {% endif %}
+    </div>
+</div>

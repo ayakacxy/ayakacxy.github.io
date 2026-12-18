@@ -180,3 +180,124 @@ div.lazy {
     background-color: rgba(0, 123, 255, 0.08);
 }
 
+.citation-badge {
+    background-color: #eef5ff;
+    color: #0b5ed7;
+    border: 1px solid #cfe2ff;
+    font-weight: 500;
+    font-size: 0.72rem;
+    padding: 0.18rem 0.5rem;
+    vertical-align: middle;
+    text-decoration: none !important;
+}
+
+.citation-badge:hover {
+    background-color: #dbeafe;
+    color: #084298;
+    border-color: #b6d4fe;
+}
+
+.profile-metrics-strip {
+    text-decoration: none !important;
+    color: inherit;
+    border-color: #e9ecef !important;
+    transition: background-color 0.15s ease;
+    border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.profile-metrics-strip:hover {
+    background-color: #f8f9fa;
+    color: inherit;
+}
+
+.profile-metric-val {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #212529;
+    line-height: 1.2;
+}
+
+.profile-metric-label {
+    font-size: 0.72rem;
+    color: #6c757d;
+}
+
+.profile-metric-divider {
+    width: 1px;
+    background-color: #e9ecef;
+    margin: 0.15rem 0;
+}
+
+.citation-metrics-card .citation-metric-val {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #212529;
+    line-height: 1.2;
+}
+
+.citation-metrics-card .citation-metric-label {
+    font-size: 0.72rem;
+    color: #6c757d;
+}
+
+.citation-chart-title {
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.citation-chart-bars {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 0.55rem;
+    height: 76px;
+    padding-top: 0.25rem;
+}
+
+.citation-bar-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex: 1 1 0;
+    max-width: 44px;
+    height: 100%;
+}
+
+.citation-bar-count {
+    font-size: 0.7rem;
+    color: #495057;
+    line-height: 1.1;
+    margin-bottom: 0.15rem;
+}
+
+.citation-bar-track {
+    width: 100%;
+    flex: 1 1 auto;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.citation-bar-fill {
+    width: 68%;
+    min-height: 4px;
+    background-color: #6c8ebf;
+    border-radius: 3px 3px 0 0;
+    transition: height 0.25s ease, background-color 0.15s ease;
+}
+
+.citation-bar-fill:hover {
+    background-color: #007bff;
+}
+
+.citation-bar-year {
+    font-size: 0.7rem;
+    color: #6c757d;
+    margin-top: 0.2rem;
+    line-height: 1;
+}
+
+.citation-card-footer {
+    font-size: 0.74rem;
+}
+

@@ -12,7 +12,7 @@
         <div class="col-md-8 col-xl-9 p-3 pl-md-0">
             <h5 class="mt-0 mb-1 font-weight-normal">{{ item.title }}</h5>
             <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
-            <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} <span data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span></p>
+            <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} {% if item.doi %}<a class="badge badge-pill citation-badge ml-1{% unless item.citations %} d-none{% endunless %}" data-citation-doi="{{ item.doi | downcase }}" href="https://openalex.org/works/https://doi.org/{{ item.doi }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-quote-right mr-1"></i>Cited by <span class="citation-count-num">{{ item.citations }}</span></a>{% endif %}</p>
             <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
             
             <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">
@@ -56,7 +56,7 @@
             <div>
                 <h5 class="mt-0 mb-1 font-weight-normal">{{ item.title }}</h5>
                 <p class="mt-0 mb-0 small">{% include widgets/author_list.html authors=item.authors %}</p>
-                <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} <span data-semantic-scholar-id="{{ item.semantic_scholar_id }}"></span></p>
+                <p class="mt-0 mb-0 small">{{item.pub_pre}}<i>{{ item.pub }}</i>{{ item.pub_post }} {{ item.pub_date }} {{ item.pub_last }} {% if item.doi %}<a class="badge badge-pill citation-badge ml-1{% unless item.citations %} d-none{% endunless %}" data-citation-doi="{{ item.doi | downcase }}" href="https://openalex.org/works/https://doi.org/{{ item.doi }}" target="_blank" rel="noopener noreferrer"><i class="fas fa-quote-right mr-1"></i>Cited by <span class="citation-count-num">{{ item.citations }}</span></a>{% endif %}</p>
                 <p class="mt-0 mb-0 small text-muted">{{ item.abstract }}</p>
                 
                 <p class="small pb-0 mb-0 lh-125 text-muted abstract-links">

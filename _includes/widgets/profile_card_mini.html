@@ -112,6 +112,26 @@
                         {% endif %}
                     </div>
                 </div>
+
+                {% include widgets/compute_citation_stats.html %}
+                {% if page.lang == 'zh' %}
+                {% assign strip_pub_url = '/zh/publications' %}
+                {% assign strip_cit_label = '总引用' %}
+                {% else %}
+                {% assign strip_pub_url = '/publications' %}
+                {% assign strip_cit_label = 'Citations' %}
+                {% endif %}
+                <a class="profile-metrics-strip d-flex justify-content-around text-center border-top pt-2 mt-2" href="{{ strip_pub_url | relative_url }}">
+                    <div>
+                        <div class="profile-metric-val" data-metric="citations">{{ stat_total_citations }}</div>
+                        <div class="profile-metric-label">{{ strip_cit_label }}</div>
+                    </div>
+                    <div class="profile-metric-divider"></div>
+                    <div>
+                        <div class="profile-metric-val" data-metric="h-index">{{ stat_h_index }}</div>
+                        <div class="profile-metric-label">h-index</div>
+                    </div>
+                </a>
             </div>
         </div>
     </div>

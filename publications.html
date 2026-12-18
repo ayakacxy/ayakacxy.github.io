@@ -11,7 +11,7 @@ body_attr: >-
 {% assign pubs_by_year = site.publications | sort: "date" | reverse | group_by_exp: "item", "item.date | date: '%Y'" %}
 
 <div class="row">
-    <div class="col-12 col-lg-10">
+    <div class="col-12 col-lg-9 order-2 order-lg-1">
         {% for year in pubs_by_year %}
         {% assign num_papers = year.items | size %}
         <h2 class="pt-4" id="year-{{ year.name }}">{{ year.name }}</h2>
@@ -23,11 +23,14 @@ body_attr: >-
         {% endfor %}
     </div>
 
-    <div class="col-2 d-none d-lg-block">
-        <div id="navbar-year" class="nav nav-pills flex-column sticky-top" style="top: 80px">
-            {% for year in pubs_by_year %}
-            <a class="nav-link d-block" href="#year-{{ year.name }}">{{ year.name }}</a>
-            {% endfor %}
+    <div class="col-12 col-lg-3 order-1 order-lg-2">
+        <div class="sticky-top pt-4" style="top: 64px">
+            {% include widgets/citation_metrics_card.html %}
+            <div id="navbar-year" class="nav nav-pills flex-column d-none d-lg-block mt-3">
+                {% for year in pubs_by_year %}
+                <a class="nav-link d-block" href="#year-{{ year.name }}">{{ year.name }}</a>
+                {% endfor %}
+            </div>
         </div>
     </div>
 

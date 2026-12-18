@@ -6,6 +6,10 @@ pub:            "IEEE Journal of Biomedical and Health Informatics"
 pub_post:       ", vol. 30, no. 3, pp. 2101–2112,"
 pub_date:       "March 2026"
 pub_last:       '(DOI: <a href="https://doi.org/10.1109/JBHI.2025.3605434" target="_blank">10.1109/JBHI.2025.3605434</a>)'
+doi:            "10.1109/JBHI.2025.3605434"
+citations:      4
+citations_by_year:
+  2026: 4
 cover:          /assets/images/covers/retina-teaser.png
 abstract: >-
   We reconstruct a whole-head finite element model with detailed ocular structures and introduce a JAX-accelerated reinforcement learning framework to optimize multi-channel temporal interference stimulation (TIS) for retinal targeting. The method significantly outperforms genetic algorithms and unsupervised neural networks in stimulation focality while reducing optimization runtime to roughly 2 minutes on an RTX 4090D.
