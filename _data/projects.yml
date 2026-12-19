@@ -43,6 +43,24 @@ items:
       - Neural Fields
       - Lead-Field
 
+  - name: dwi2cond-xp
+    subtitle: FSL-Free DTI-to-Conductivity Workflow for SimNIBS 4.6
+    subtitle_zh: 面向 SimNIBS 4.6 的无 FSL 扩散张量成像电导率建模流程
+    category: neuromodulation
+    selected: true
+    repo: ayakacxy/dwi2cond-xp
+    stars: 3
+    url: https://github.com/ayakacxy/dwi2cond-xp
+    description: >-
+      Cross-platform, FSL-free diffusion MRI preprocessing and DTI-to-conductivity tensor pipeline tailored for anisotropic finite-element head modeling in SimNIBS 4.6.
+    description_zh: >-
+      跨平台、无需依赖 FSL 的扩散 MRI 预处理与 DTI 至电导率张量转换流程，专为 SimNIBS 4.6 各向异性有限元头模型构建而设计。
+    tags:
+      - Python
+      - Diffusion MRI
+      - DTI
+      - SimNIBS
+
   - name: FastSPM
     subtitle: Fast Standalone Python Implementation of SPM 26.10.01 Volumetric fMRI Analysis
     subtitle_zh: SPM 26.10.01 体积 fMRI 分析流程的高性能独立 Python 实现
@@ -95,22 +113,4 @@ items:
       - Python
       - CUDA / Metal
       - Cortical Surface
-      - SimNIBS
-
-  - name: dwi2cond-xp
-    subtitle: FSL-Free DTI-to-Conductivity Workflow for SimNIBS 4.6
-    subtitle_zh: 面向 SimNIBS 4.6 的无 FSL 扩散张量成像电导率建模流程
-    category: neuroimaging
-    selected: true
-    repo: ayakacxy/dwi2cond-xp
-    stars: 3
-    url: https://github.com/ayakacxy/dwi2cond-xp
-    description: >-
-      Cross-platform, FSL-free diffusion MRI preprocessing and DTI-to-conductivity tensor pipeline tailored for anisotropic finite-element head modeling in SimNIBS 4.6.
-    description_zh: >-
-      跨平台、无需依赖 FSL 的扩散 MRI 预处理与 DTI 至电导率张量转换流程，专为 SimNIBS 4.6 各向异性有限元头模型构建而设计。
-    tags:
-      - Python
-      - Diffusion MRI
-      - DTI
       - SimNIBS
