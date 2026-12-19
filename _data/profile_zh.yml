@@ -8,7 +8,7 @@ positions:
   logo: /assets/images/badges/ustc_logo.png
 
 email: "cxy20031013@mail.ustc.edu.cn"
-cv_link: /assets/files/cv-zh.pdf
+# cv_link: /assets/files/cv-zh.pdf
 gscholar: "https://scholar.google.com/citations?user=cHp5XCAAAAAJ"
 github: ayakacxy
 orcid: "0009-0000-5299-8288"

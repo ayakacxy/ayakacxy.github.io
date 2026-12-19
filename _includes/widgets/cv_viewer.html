@@ -1,0 +1,361 @@
+{% if page.lang == 'zh' %}
+{% assign is_zh = true %}
+{% assign txt_open = '新窗口打开' %}
+{% assign txt_download = '下载 PDF' %}
+{% assign txt_loading = '正在渲染高清简历…' %}
+{% assign txt_title = '个人简历预览' %}
+{% assign txt_zoom_out = '缩小' %}
+{% assign txt_zoom_in = '放大' %}
+{% assign txt_zoom_reset = '重置为 100%' %}
+{% else %}
+{% assign is_zh = false %}
+{% assign txt_open = 'Open PDF' %}
+{% assign txt_download = 'Download' %}
+{% assign txt_loading = 'Rendering CV…' %}
+{% assign txt_title = 'Curriculum Vitae Preview' %}
+{% assign txt_zoom_out = 'Zoom out' %}
+{% assign txt_zoom_in = 'Zoom in' %}
+{% assign txt_zoom_reset = 'Reset zoom to 100%' %}
+{% endif %}
+
+{% assign default_cv = include.default_cv | default: 'en' %}
+{% assign pdf_zh = '/assets/files/cv-zh.pdf' | relative_url %}
+{% assign pdf_en = '/assets/files/cv.pdf' | relative_url %}
+{% if default_cv == 'zh' %}
+{% assign initial_pdf = pdf_zh %}
+{% assign initial_filename = 'Xiayu_Chen_CV_ZH.pdf' %}
+{% else %}
+{% assign initial_pdf = pdf_en %}
+{% assign initial_filename = 'Xiayu_Chen_CV_EN.pdf' %}
+{% endif %}
+
+<div class="pt-3 pb-5 cv-shell">
+    <div class="cv-header-bar">
+        <div class="cv-lang-toggle" role="tablist" aria-label="{% if is_zh %}切换简历语言{% else %}Switch CV language{% endif %}">
+            <button
+                type="button"
+                class="cv-lang-btn{% if default_cv == 'zh' %} active{% endif %}"
+                data-cv-lang="zh"
+                role="tab"
+                aria-selected="{% if default_cv == 'zh' %}true{% else %}false{% endif %}">
+                中文简历
+            </button>
+            <button
+                type="button"
+                class="cv-lang-btn{% if default_cv == 'en' %} active{% endif %}"
+                data-cv-lang="en"
+                role="tab"
+                aria-selected="{% if default_cv == 'en' %}true{% else %}false{% endif %}">
+                English CV
+            </button>
+        </div>
+        <div class="cv-actions d-flex align-items-center">
+            <div class="cv-zoom-group" role="group" aria-label="{% if is_zh %}缩放控制{% else %}Zoom controls{% endif %}">
+                <button type="button" id="cv-zoom-out" class="cv-zoom-btn" title="{{ txt_zoom_out }}" aria-label="{{ txt_zoom_out }}">−</button>
+                <button type="button" id="cv-zoom-reset" class="cv-zoom-btn cv-zoom-val" title="{{ txt_zoom_reset }}" aria-label="{{ txt_zoom_reset }}">100%</button>
+                <button type="button" id="cv-zoom-in" class="cv-zoom-btn" title="{{ txt_zoom_in }}" aria-label="{{ txt_zoom_in }}">+</button>
+            </div>
+            <a id="cv-open-btn" class="btn btn-sm btn-outline-secondary cv-action-btn" target="_blank" rel="noopener noreferrer" href="{{ initial_pdf }}">
+                <i class="fas fa-arrow-up-right-from-square mr-1"></i>{{ txt_open }}
+            </a>
+            <a id="cv-download-btn" class="btn btn-sm btn-primary cv-action-btn" href="{{ initial_pdf }}" download="{{ initial_filename }}">
+                <i class="fas fa-download mr-1"></i>{{ txt_download }}
+            </a>
+        </div>
+    </div>
+
+    <div class="cv-stage" id="cv-stage" aria-label="{{ txt_title }}">
+        <div id="cv-loading" class="cv-loading">
+            <div class="spinner-border spinner-border-sm text-primary mr-2" role="status" aria-hidden="true"></div>
+            <span class="text-muted small">{{ txt_loading }}</span>
+        </div>
+        <div id="cv-pages" class="cv-pages"></div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf_viewer.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function () {
+    var sources = {
+        zh: {
+            url: {{ pdf_zh | jsonify }},
+            filename: 'Xiayu_Chen_CV_ZH.pdf'
+        },
+        en: {
+            url: {{ pdf_en | jsonify }},
+            filename: 'Xiayu_Chen_CV_EN.pdf'
+        }
+    };
+    var initialLang = {{ default_cv | jsonify }};
+    var buttons = document.querySelectorAll('.cv-lang-btn');
+    var stage = document.getElementById('cv-stage');
+    var pagesEl = document.getElementById('cv-pages');
+    var loadingEl = document.getElementById('cv-loading');
+    var openBtn = document.getElementById('cv-open-btn');
+    var downloadBtn = document.getElementById('cv-download-btn');
+    var zoomOutBtn = document.getElementById('cv-zoom-out');
+    var zoomResetBtn = document.getElementById('cv-zoom-reset');
+    var zoomInBtn = document.getElementById('cv-zoom-in');
+    if (!stage || !pagesEl || !buttons.length) return;
+
+    var currentLang = initialLang;
+    var docCache = {};
+    var renderToken = 0;
+    var resizeTimer = null;
+    var lastStageWidth = stage.clientWidth || 0;
+    var zoomLevel = 1.0;
+    var minZoom = 0.75;
+    var maxZoom = 2.0;
+    var zoomStep = 0.25;
+
+    function updateZoomButtons() {
+        var pct = Math.round(zoomLevel * 100) + '%';
+        if (zoomResetBtn) zoomResetBtn.textContent = pct;
+        if (zoomOutBtn) zoomOutBtn.disabled = zoomLevel <= minZoom + 0.001;
+        if (zoomInBtn) zoomInBtn.disabled = zoomLevel >= maxZoom - 0.001;
+    }
+
+    function getStageInnerWidth() {
+        var width = stage.clientWidth || 880;
+        if (window.getComputedStyle) {
+            var cs = window.getComputedStyle(stage);
+            var padX = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+            width -= padX;
+        }
+        return Math.max(width, 280);
+    }
+
+    var pdfjsLib = window.pdfjsLib;
+    if (pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    }
+
+    function updateControls(lang, updateUrl) {
+        var entry = sources[lang] || sources.en;
+        if (openBtn) openBtn.setAttribute('href', entry.url);
+        if (downloadBtn) {
+            downloadBtn.setAttribute('href', entry.url);
+            downloadBtn.setAttribute('download', entry.filename);
+        }
+        buttons.forEach(function (btn) {
+            var isActive = btn.getAttribute('data-cv-lang') === lang;
+            btn.classList.toggle('active', isActive);
+            btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        });
+        if (updateUrl && window.history && window.history.replaceState) {
+            var url = new URL(window.location.href);
+            url.searchParams.set('cv', lang);
+            window.history.replaceState(null, '', url.toString());
+        }
+    }
+
+    function fallbackIframe(url) {
+        if (loadingEl) loadingEl.classList.add('d-none');
+        pagesEl.innerHTML = '';
+        var paper = document.createElement('div');
+        paper.className = 'cv-paper is-ready';
+        var iframe = document.createElement('iframe');
+        iframe.className = 'cv-pdf-frame';
+        iframe.src = url + '#view=FitH&toolbar=0&navpanes=0';
+        iframe.title = {{ txt_title | jsonify }};
+        paper.appendChild(iframe);
+        pagesEl.appendChild(paper);
+    }
+
+    function loadDocument(lang) {
+        if (docCache[lang]) return docCache[lang];
+        var entry = sources[lang] || sources.en;
+        var task = pdfjsLib.getDocument({
+            url: entry.url,
+            cMapUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/cmaps/',
+            cMapPacked: true,
+            standardFontDataUrl: 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/standard_fonts/'
+        });
+        docCache[lang] = task.promise.catch(function (err) {
+            delete docCache[lang];
+            throw err;
+        });
+        return docCache[lang];
+    }
+
+    function renderCv(lang, updateUrl) {
+        currentLang = (lang === 'zh' || lang === 'en') ? lang : 'en';
+        updateControls(currentLang, updateUrl);
+        var entry = sources[currentLang];
+        var token = ++renderToken;
+
+        if (!pdfjsLib) {
+            fallbackIframe(entry.url);
+            return;
+        }
+
+        if (!pagesEl.children.length && loadingEl) {
+            loadingEl.classList.remove('d-none');
+        }
+
+        loadDocument(currentLang).then(function (pdf) {
+            if (token !== renderToken) return;
+            var baseWidth = getStageInnerWidth();
+            var targetWidth = Math.round(baseWidth * zoomLevel);
+            var rawDpr = Math.min(Math.max(window.devicePixelRatio || 1, 2), 3);
+            var fragment = document.createDocumentFragment();
+            var pagePromises = [];
+
+            for (var p = 1; p <= pdf.numPages; p++) {
+                (function (pageNum) {
+                    pagePromises.push(
+                        pdf.getPage(pageNum).then(function (page) {
+                            var baseViewport = page.getViewport({ scale: 1 });
+                            var cssScale = targetWidth / baseViewport.width;
+                            var viewport = page.getViewport({ scale: cssScale });
+                            var maxDpr = 4096 / Math.max(viewport.width, viewport.height);
+                            var effectiveDpr = Math.min(rawDpr, Math.max(1, maxDpr));
+                            var renderViewport = page.getViewport({ scale: cssScale * effectiveDpr });
+
+                            var paper = document.createElement('div');
+                            paper.className = 'cv-paper';
+                            paper.style.width = viewport.width + 'px';
+
+                            var canvas = document.createElement('canvas');
+                            var ctx = canvas.getContext('2d', { alpha: false });
+                            canvas.width = Math.ceil(renderViewport.width);
+                            canvas.height = Math.ceil(renderViewport.height);
+                            canvas.style.width = viewport.width + 'px';
+                            canvas.style.height = viewport.height + 'px';
+                            ctx.fillStyle = '#ffffff';
+                            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                            var textLayer = document.createElement('div');
+                            textLayer.className = 'textLayer cv-text-layer';
+                            textLayer.style.setProperty('--scale-factor', String(viewport.scale));
+                            textLayer.style.width = viewport.width + 'px';
+                            textLayer.style.height = viewport.height + 'px';
+
+                            var linkLayer = document.createElement('div');
+                            linkLayer.className = 'cv-link-layer';
+
+                            paper.appendChild(canvas);
+                            paper.appendChild(textLayer);
+                            paper.appendChild(linkLayer);
+
+                            return page.render({
+                                canvasContext: ctx,
+                                viewport: renderViewport
+                            }).promise.then(function () {
+                                return page.getTextContent().then(function (textContent) {
+                                    if (typeof pdfjsLib.renderTextLayer === 'function') {
+                                        return pdfjsLib.renderTextLayer({
+                                            textContentSource: textContent,
+                                            container: textLayer,
+                                            viewport: viewport,
+                                            textDivs: []
+                                        }).promise;
+                                    }
+                                }).catch(function () {});
+                            }).then(function () {
+                                return page.getAnnotations();
+                            }).then(function (annotations) {
+                                annotations.forEach(function (ann) {
+                                    if (ann.subtype !== 'Link' || !ann.url) return;
+                                    var rect = viewport.convertToViewportRectangle(ann.rect);
+                                    var left = Math.min(rect[0], rect[2]);
+                                    var top = Math.min(rect[1], rect[3]);
+                                    var width = Math.abs(rect[2] - rect[0]);
+                                    var height = Math.abs(rect[3] - rect[1]);
+                                    if (width <= 0 || height <= 0) return;
+
+                                    var a = document.createElement('a');
+                                    a.className = 'cv-pdf-link';
+                                    a.href = ann.url;
+                                    a.setAttribute('aria-label', ann.url);
+                                    if (ann.url.indexOf('mailto:') !== 0) {
+                                        a.target = '_blank';
+                                        a.rel = 'noopener noreferrer';
+                                    }
+                                    a.style.left = (left / viewport.width * 100).toFixed(4) + '%';
+                                    a.style.top = (top / viewport.height * 100).toFixed(4) + '%';
+                                    a.style.width = (width / viewport.width * 100).toFixed(4) + '%';
+                                    a.style.height = (height / viewport.height * 100).toFixed(4) + '%';
+                                    linkLayer.appendChild(a);
+                                });
+                                return { num: pageNum, el: paper };
+                            });
+                        })
+                    );
+                })(p);
+            }
+
+            return Promise.all(pagePromises).then(function (rendered) {
+                if (token !== renderToken) return;
+                rendered.sort(function (a, b) { return a.num - b.num; });
+                rendered.forEach(function (item) {
+                    fragment.appendChild(item.el);
+                });
+                pagesEl.innerHTML = '';
+                pagesEl.appendChild(fragment);
+                if (loadingEl) loadingEl.classList.add('d-none');
+                requestAnimationFrame(function () {
+                    var papers = pagesEl.querySelectorAll('.cv-paper');
+                    papers.forEach(function (el) { el.classList.add('is-ready'); });
+                });
+            });
+        }).catch(function () {
+            if (token !== renderToken) return;
+            fallbackIframe(entry.url);
+        });
+    }
+
+    buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var lang = btn.getAttribute('data-cv-lang');
+            if (lang === currentLang && pagesEl.children.length) return;
+            renderCv(lang, true);
+        });
+    });
+
+    function setZoom(nextZoom) {
+        var clamped = Math.round(Math.min(maxZoom, Math.max(minZoom, nextZoom)) * 100) / 100;
+        if (Math.abs(clamped - zoomLevel) < 0.001) return;
+        zoomLevel = clamped;
+        updateZoomButtons();
+        renderCv(currentLang, false);
+    }
+
+    if (zoomOutBtn) {
+        zoomOutBtn.addEventListener('click', function () {
+            setZoom(zoomLevel - zoomStep);
+        });
+    }
+    if (zoomResetBtn) {
+        zoomResetBtn.addEventListener('click', function () {
+            setZoom(1.0);
+        });
+    }
+    if (zoomInBtn) {
+        zoomInBtn.addEventListener('click', function () {
+            setZoom(zoomLevel + zoomStep);
+        });
+    }
+
+    window.addEventListener('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(function () {
+            var currentWidth = stage.clientWidth || 0;
+            if (Math.abs(currentWidth - lastStageWidth) < 2) return;
+            lastStageWidth = currentWidth;
+            renderCv(currentLang, false);
+        }, 200);
+    });
+
+    updateZoomButtons();
+    var startLang = initialLang;
+    try {
+        var param = new URLSearchParams(window.location.search).get('cv');
+        if (param === 'zh' || param === 'en') {
+            startLang = param;
+        }
+    } catch (e) {}
+    renderCv(startLang, false);
+})();
+</script>
