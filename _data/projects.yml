@@ -43,6 +43,24 @@ items:
       - Neural Fields
       - Lead-Field
 
+  - name: FastSPM
+    subtitle: Fast Standalone Python Implementation of SPM 26.10.01 Volumetric fMRI Analysis
+    subtitle_zh: SPM 26.10.01 体积 fMRI 分析流程的高性能独立 Python 实现
+    category: neuroimaging
+    selected: true
+    repo: ayakacxy/fastspm
+    stars: 0
+    url: https://github.com/ayakacxy/fastspm
+    description: >-
+      Standalone Python implementation of SPM 26.10.01 volumetric fMRI preprocessing, FieldMap susceptibility distortion correction, automated offline QC, resting-state analysis, and first-/second-level GLM, achieving 18×–93× speedups over SPM with no MATLAB or SciPy required.
+    description_zh: >-
+      SPM 26.10.01 体积 fMRI 预处理、FieldMap 畸变校正、自动化离线质控、静息态分析与一/二级 GLM 的独立 Python 实现，无需 MATLAB 与 SciPy，端到端加速 18×–93×。
+    tags:
+      - Python
+      - fMRI
+      - SPM
+      - Numba
+
   - name: Fast_ANTs
     subtitle: GPU- & Multithreaded-Accelerated Medical Image Registration
     subtitle_zh: 支持 GPU 与多线程加速的医学图像配准工具
