@@ -25,6 +25,7 @@ plugins:
 # to override the default setting.
 exclude:
   - ayakacxy/
+  - 个人简历/
   - Gemfile
   - Gemfile.lock
   - README.md
